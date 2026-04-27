@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All In One Hidden Objects — Find, Explore &amp; Solve Mysteries</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Nunito:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: #1c1218;
+            --plum: #2a1d28;
+            --panel: rgba(40, 28, 38, 0.92);
+            --cream: #f4eadc;
+            --cream-muted: #c4b4a2;
+            --gold: #d4a84b;
+            --gold-deep: #9a7229;
+            --berry: #8b4d6a;
+            --glow: rgba(212, 168, 75, 0.18);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, var(--glow) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 40% at 100% 80%, rgba(139, 77, 106, 0.12) 0%, transparent 50%),
+                linear-gradient(180deg, #141018 0%, var(--ink) 45%, #1a1219 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .texture {
+            position: fixed;
+            inset: 0;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23d4a84b'/%3E%3Ccircle cx='32' cy='18' r='0.5' fill='%23f4eadc'/%3E%3Ccircle cx='50' cy='45' r='0.5' fill='%23d4a84b'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            max-width: 640px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .frame {
+            border-radius: 4px;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 40%, var(--berry) 100%);
+            box-shadow:
+                0 24px 64px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(212, 168, 75, 0.2);
+        }
+
+        .inner {
+            background: var(--panel);
+            border-radius: 2px;
+            padding: 40px 36px 36px;
+            border: 1px solid rgba(244, 234, 220, 0.08);
+        }
+
+        @media (max-width: 520px) {
+            .inner { padding: 28px 22px 24px; }
+        }
+
+        .eyebrow {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hero-art {
+            height: 100px;
+            margin: 0 auto 24px;
+            max-width: 280px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .lens {
+            position: relative;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.15) 0%, transparent 45%),
+                linear-gradient(145deg, rgba(212, 168, 75, 0.25) 0%, rgba(40, 28, 38, 0.95) 100%);
+            border: 2px solid rgba(212, 168, 75, 0.5);
+            box-shadow:
+                inset 0 0 0 1px rgba(0, 0, 0, 0.3),
+                0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .lens::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 8px;
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+            border-radius: 2px;
+            transform: rotate(42deg) translate(52px, 28px);
+        }
+
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cream);
+            opacity: 0.85;
+            box-shadow: 0 0 10px var(--gold);
+            animation: tw 2.8s ease-in-out infinite;
+        }
+
+        .spark:nth-child(2) { top: 18%; right: 22%; animation-delay: 0.4s; }
+        .spark:nth-child(3) { bottom: 28%; left: 18%; animation-delay: 0.9s; }
+        .spark:nth-child(4) { top: 42%; right: 8%; animation-delay: 1.2s; }
+
+        @keyframes tw {
+            0%, 100% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.5rem, 4.2vw, 1.95rem);
+            font-weight: 800;
+            font-optical-sizing: auto;
+            color: var(--cream);
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        h1 .gilded {
+            background: linear-gradient(100deg, var(--cream) 0%, var(--gold) 45%, var(--cream) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tag {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--berry);
+            filter: brightness(1.25);
+            margin-bottom: 22px;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .pill {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(212, 168, 75, 0.1);
+            border: 1px solid rgba(212, 168, 75, 0.3);
+            color: var(--cream-muted);
+        }
+
+        .intro {
+            color: var(--cream-muted);
+            line-height: 1.85;
+            font-size: 1.02rem;
+            margin-bottom: 22px;
+        }
+
+        .intro strong {
+            color: var(--cream);
+        }
+
+        .section-title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin: 26px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(212, 168, 75, 0.45), transparent);
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            position: relative;
+            padding: 10px 0 10px 22px;
+            color: var(--cream-muted);
+            line-height: 1.6;
+            font-size: 0.98rem;
+            border-bottom: 1px dashed rgba(196, 180, 162, 0.12);
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: '◇';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            font-size: 0.7rem;
+            color: var(--gold);
+        }
+
+        .features li strong {
+            color: var(--cream);
+        }
+
+        .cta {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            padding: 16px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            background: linear-gradient(180deg, #e8c76a 0%, var(--gold) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 32px rgba(212, 168, 75, 0.25);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 40px rgba(212, 168, 75, 0.32);
+        }
+
+        .foot {
+            margin-top: 26px;
+            text-align: center;
+        }
+
+        .foot a {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="texture" aria-hidden="true"></div>
+    <div class="wrap">
+        <div class="frame">
+            <div class="inner">
+                <p class="eyebrow">Puzzle · Observation</p>
+
+                <div class="hero-art" aria-hidden="true">
+                    <span class="spark"></span>
+                    <span class="spark"></span>
+                    <span class="spark"></span>
+                    <span class="spark"></span>
+                    <div class="lens" role="presentation"></div>
+                </div>
+
+                <h1><span class="gilded">All In One</span> Hidden Objects</h1>
+                <p class="tag">Find, explore &amp; solve mysteries</p>
+
+                <div class="pills">
+                    <span class="pill">Free to play</span>
+                    <span class="pill">Puzzle</span>
+                    <span class="pill">iPhone &amp; iPad</span>
+                    <span class="pill">Ages 4+</span>
+                </div>
+
+                <p class="intro"><strong>Spot every detail before time runs out.</strong> Step into richly illustrated scenes, hunt for cleverly tucked-away items, and turn sharp eyes into your best tool. From quiet rooms to sunlit exteriors, each stage rewards focus, speed, and a little curiosity—whether you play for a calm break or chase a perfect clear.</p>
+
+                <p class="intro">New challenges are added on a regular basis, so there is always another scene to explore, another list to clear, and another “did you see that?” moment waiting in the background.</p>
+
+                <h2 class="section-title">What you will find in the app</h2>
+                <ul class="features">
+                    <li><strong>Hand-crafted environments</strong> with clear art and small surprises hidden in plain sight.</li>
+                    <li><strong>Many unique levels</strong> with increasing difficulty as your eye gets faster.</li>
+                    <li><strong>Timed rounds</strong> that test both accuracy and pace when you are ready to push yourself.</li>
+                    <li><strong>Simple touch controls</strong> so the game stays out of the way and the search stays center stage.</li>
+                    <li><strong>Hints for tricky spots</strong> when a label has you stumped and you would rather nudge than quit.</li>
+                </ul>
+
+                <a href="https://apps.apple.com/us/app/all-in-one-hidden-objects/id1036580697?uo=4" class="cta" target="_blank" rel="noopener noreferrer">Get it on the App Store</a>
+
+                <p class="foot"><a href="privacy.html">Privacy</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

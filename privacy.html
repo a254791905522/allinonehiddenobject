@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — All In One Hidden Objects</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: #1c1218;
+            --cream: #f4eadc;
+            --cream-muted: #a89888;
+            --gold: #d4a84b;
+            --gold-dim: rgba(212, 168, 75, 0.15);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--ink);
+            color: var(--cream-muted);
+            min-height: 100vh;
+            line-height: 1.75;
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 100% 60% at 50% 0%, rgba(212, 168, 75, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 40px 22px 64px;
+        }
+
+        @media (min-width: 600px) {
+            .page { padding: 48px 28px 80px; }
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(212, 168, 75, 0.2);
+        }
+
+        .kicker {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(1.45rem, 4vw, 1.85rem);
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 12px;
+        }
+
+        .eff {
+            font-size: 0.88rem;
+            color: var(--cream-muted);
+        }
+
+        article {
+            background: linear-gradient(165deg, rgba(40, 28, 38, 0.65) 0%, rgba(28, 18, 24, 0.4) 100%);
+            border: 1px solid rgba(244, 234, 220, 0.06);
+            border-radius: 12px;
+            padding: 28px 24px 32px;
+        }
+
+        @media (min-width: 500px) {
+            article { padding: 32px 36px 40px; }
+        }
+
+        article h2 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--cream);
+            margin: 32px 0 12px;
+        }
+
+        article h2:first-of-type {
+            margin-top: 0;
+        }
+
+        article p {
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+        }
+
+        article p:last-child {
+            margin-bottom: 0;
+        }
+
+        article strong {
+            color: var(--cream);
+            font-weight: 700;
+        }
+
+        .callout {
+            margin-top: 20px;
+            padding: 16px 18px;
+            border-radius: 8px;
+            background: var(--gold-dim);
+            border: 1px solid rgba(212, 168, 75, 0.25);
+            font-size: 0.92rem;
+        }
+
+        ul.plain {
+            list-style: none;
+            margin: 12px 0 0;
+        }
+
+        ul.plain li {
+            position: relative;
+            padding-left: 1.1em;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        ul.plain li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 36px;
+        }
+
+        .back a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="page">
+        <header>
+            <p class="kicker">All In One Hidden Objects</p>
+            <h1>Privacy notice</h1>
+            <p class="eff">This notice applies to the iOS and iPadOS app distributed on the App Store. Effective date: April 27, 2026.</p>
+        </header>
+
+        <article>
+            <h2>Summary for players</h2>
+            <p>According to the <strong>App Store privacy details</strong> for this app, the developer <strong>does not collect data from the app for tracking or analytics in the “Data Not Collected” model</strong> shown on the product page. Your experience in the app is designed around on-device play; there is no account sign-in described as part of that store disclosure.</p>
+            <p>Because Apple is the store operator, the definitive labels and any later updates to them always appear on the <strong>official App Store listing</strong> for this title. If those labels change after an app update, the listing—not this static file—is the up-to-date reference.</p>
+
+            <h2>What may stay on your device</h2>
+            <p>Like other puzzle games, the app can keep information <strong>locally</strong> so you do not lose progress. Examples include level completion, settings (such as sound or hint usage), and similar gameplay state. That data ordinarily remains on the device and under the device owner’s control, unless a system feature you enable (for example, device backup) copies it according to <strong>Apple’s rules</strong>, not the game file you are reading now.</p>
+
+            <h2>Advertising and the App Store</h2>
+            <p>The age and content information on the store may note that the product <strong>contains advertising</strong>. How ads are delivered, limited, or personalized is governed by <strong>platform settings</strong> (for example, Apple’s privacy and tracking controls) and the policies of the advertising networks the build uses, which can change from version to version. This notice does not replace the store page or the device’s own privacy toggles.</p>
+
+            <h2>Game Center and Apple services</h2>
+            <p>Features such as <strong>leaderboards or achievements</strong>, when available, use Apple’s Game Center under your Apple ID. How Apple handles that data is described in Apple’s own documentation. Installing, purchasing, and updating the app all flow through Apple’s systems; <strong>receipts, parental tools, and Family Sharing</strong> are managed there.</p>
+
+            <h2>Crash and diagnostic data</h2>
+            <p>Optional <strong>crash or diagnostic sharing</strong> to Apple, if you turn it on at the device or account level, is between you and the platform. This file does not configure those switches.</p>
+
+            <h2>Children and families</h2>
+            <p>The product is listed for <strong>ages 4 and up</strong>. Parents and guardians can use <strong>Screen Time, Ask to Buy, and App Store region settings</strong> to shape what younger players can download and play.</p>
+
+            <h2>Changes to this text</h2>
+            <p>When the game or store facts change, this page may be revised. The <strong>effective date</strong> at the top will be updated to match. If you care about a specific permission or label, check both this page and the <strong>current App Store product page</strong> after each update you install.</p>
+
+            <div class="callout" role="note">
+                <strong>No contact form is offered here.</strong> This document is a plain description only. It does not collect messages, and it is not a support ticket system. For issues with purchases, family controls, or your Apple ID, use the tools and help articles Apple provides in Settings and on the store.
+            </div>
+        </article>
+
+        <p class="back"><a href="index.html">Back to the game page</a></p>
+    </div>
+</body>
+
+</html>
